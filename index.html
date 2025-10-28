@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DentaAI - Dental Documentation Automation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#1E40AF',
+                        success: '#10B981',
+                        warning: '#F59E0B',
+                        danger: '#EF4444'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .sidebar-item.active {
+            background-color: #EFF6FF;
+            border-right: 3px solid #3B82F6;
+            color: #3B82F6;
+        }
+        .recording-button.recording {
+            background-color: #FEE2E2;
+            color: #DC2626;
+        }
+        .recording-button.recording:hover {
+            background-color: #FECACA;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <div class="w-64 bg-white shadow-lg h-screen flex flex-col">
+            <div class="p-6 border-b">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-shield-alt text-white text-sm"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900">DentaAI</h1>
+                        <p class="text-sm text-gray-500">Documentation Automation</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="flex-1 p-4 space-y-2">
+                <button class="sidebar-item active w-full flex items-center space-x-3 px-3 py-2 rounded-lg transition-colors" data-view="dashboard">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="sidebar-item w-full flex items-center space-x-3 px-3 py-2 rounded-lg transition-colors" data-view="recordings">
+                    <i class="fas fa-upload"></i>
+                    <span>Recordings</span>
+                </button>
+                <button class="sidebar-item w-full flex items-center space-x-3 px-3 py-2 rounded-lg transition-colors" data-view="documents">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Documents</span>
+                </button>
+                <button class="sidebar-item w-full flex items-center space-x-3 px-3 py-2 rounded-lg transition-colors" data-view="team">
+                    <i class="fas fa-users"></i>
+                    <span>Team</span>
+                </button>
+                <button class="sidebar-item w-full flex items-center space-x-3 px-3 py-2 rounded-lg transition-colors" data-view="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </button>
+            </nav>
+
+            <div class="p-4 border-t">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 bg-gray-300 rounded-full"></div>
+                        <div>
+                            <p class="text-sm font-medium">Dr. Emily Chen</p>
+                            <p class="text-xs text-gray-500">emily@dentalsmiles.com</p>
+                        </div>
+                    </div>
+                    <i class="fas fa-sign-out-alt text-gray-400 cursor-pointer"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 overflow-auto">
+            <!-- Header -->
+            <header class="bg-white shadow-sm border-b">
+                <div class="flex justify-between items-center p-4">
+                    <div class="flex items-center space-x-4">
+                        <h1 class="text-xl font-semibold text-gray-900 capitalize" id="current-view-title">Dashboard</h1>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button class="p-2 text-gray-400 hover:text-gray-600 relative">
+                            <i class="fas fa-bell"></i>
+                            <span class="absolute -top-1 -right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content Area -->
+            <main class="p-6" id="main-content">
+                <!-- Dashboard View -->
+                <div id="dashboard-view" class="space-y-6">
+                    <!-- Header Stats -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                        <div class="bg-white p-6 rounded-xl shadow-sm border">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-gray-600">Time Saved</p>
+                                    <p class="text-2xl font-bold text-green-600">47%</p>
+                                </div>
+                                <i class="fas fa-bolt text-green-500 text-2xl"></i>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-2">vs manual documentation</p>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-xl shadow-sm border">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-gray-600">Accuracy Rate</p>
+                                    <p class="text-2xl font-bold text-blue-600">96%</p>
+                                </div>
+                                <i class="fas fa-check-circle text-blue-500 text-2xl"></i>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-2">Clinical validation</p>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-xl shadow-sm border">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-gray-600">This Month</p>
+                                    <p class="text-2xl font-bold text-purple-600">45 min</p>
+                                </div>
+                                <i class="fas fa-clock text-purple-500 text-2xl"></i>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-2">of 100 min used</p>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-xl shadow-sm border">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-gray-600">Next Billing</p>
+                                    <p class="text-2xl font-bold text-orange-600">Feb 15</p>
+                                </div>
+                                <i class="fas fa-file-invoice text-orange-500 text-2xl"></i>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-2">Professional Plan</p>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border">
+                        <h2 class="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h2>
+                        <div class="flex flex-wrap gap-4">
+                            <button id="record-button" class="recording-button flex items-center space-x-2 px-4 py-2 rounded-lg font-medium transition-colors bg-blue-600 text-white hover:bg-blue-700">
+                                <i class="fas fa-play"></i>
+                                <span>Start Recording</span>
+                            </button>
+                            <button class="flex items-center space-x-2 px-4 py-2 rounded-lg font-medium bg-gray-100 text-gray-700 hover:bg-gray-200">
+                                <i class="fas fa-upload"></i>
+                                <span>Upload Recording</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border">
+                        <h2 class="text-lg font-semibold text-gray-900 mb-4">Recent Recordings</h2>
+                        <div class="space-y-4" id="recent-recordings">
+                            <!-- Recordings will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recordings View -->
+                <div id="recordings-view" class="space-y-6 hidden">
+                    <div class="flex justify-between items-center">
+                        <h1 class="text-2xl font-bold text-gray-900">Recordings</h1>
+                        <button class="bg-blue-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700">
+                            Upload Recording
+                        </button>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-sm border">
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead>
+                                    <tr class="border-b">
+                                        <th class="text-left py-3">Patient</th>
+                                        <th class="text-left py-3">Date</th>
+                                        <th class="text-left py-3">Duration</th>
+                                        <th class="text-left py-3">Status</th>
+                                        <th class="text-left py-3">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recordings-table-body">
+                                    <!-- Table rows will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Documents View -->
+                <div id="documents-view" class="space-y-6 hidden">
+                    <h1 class="text-2xl font-bold text-gray-900">Generated Documents</h1>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-white p-6 rounded-xl shadow-sm border">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="font-semibold text-gray-900">Clinical Notes</h3>
+                                <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-file-alt text-blue-600"></i>
+                                </div>
+                            </div>
+                            <p class="text-2xl font-bold text-gray-900">12 documents</p>
+                            <button class="mt-4 text-blue-600 hover:text-blue-700 font-medium">
+                                View All →
+                            </button>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="font-semibold text-gray-900">Referral Letters</h3>
+                                <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-file-alt text-green-600"></i>
+                                </div>
+                            </div>
+                            <p class="text-2xl font-bold text-gray-900">3 documents</p>
+                            <button class="mt-4 text-blue-600 hover:text-blue-700 font-medium">
+                                View All →
+                            </button>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-sm border">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="font-semibold text-gray-900">Treatment Plans</h3>
+                                <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-file-alt text-purple-600"></i>
+                                </div>
+                            </div>
+                            <p class="text-2xl font-bold text-gray-900">8 documents</p>
+                            <button class="mt-4 text-blue-600 hover:text-blue-700 font-medium">
+                                View All →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team View -->
+                <div id="team-view" class="space-y-6 hidden">
+                    <div class="flex justify-between items-center">
+                        <h1 class="text-2xl font-bold text-gray-900">Team Management</h1>
+                        <button class="bg-blue-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700">
+                            Add Team Member
+                        </button>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-sm border">
+                        <div class="space-y-4" id="team-members">
+                            <!-- Team members will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings View -->
+                <div id="settings-view" class="space-y-6 hidden">
+                    <h1 class="text-2xl font-bold text-gray-900">Settings</h1>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-xl shadow-sm border">
+                            <h3 class="font-semibold text-gray-900 mb-4">Account Settings</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Practice Name</label>
+                                    <input type="text" value="Dental Smiles Clinic" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                                    <input type="email" value="admin@dentalsmiles.com" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-xl shadow-sm border">
+                            <h3 class="font-semibold text-gray-900 mb-4">Subscription</h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-700">Current Plan</span>
+                                    <span class="font-medium text-blue-600">Professional</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-700">Usage</span>
+                                    <span class="font-medium">45/100 minutes</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-gray-700">Next Billing</span>
+                                    <span class="font-medium">Feb 15, 2024</span>
+                                </div>
+                                <button class="w-full bg-blue-600 text-white py-2 rounded-lg font-medium hover:bg-blue-700">
+                                    Manage Subscription
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Mock data
+        const recordings = [
+            {
+                id: 1,
+                patient: 'John Smith',
+                date: '2024-01-15',
+                duration: '12:34',
+                status: 'completed',
+                accuracy: 97
+            },
+            {
+                id: 2,
+                patient: 'Sarah Johnson',
+                date: '2024-01-14',
+                duration: '8:22',
+                status: 'processing',
+                accuracy: null
+            },
+            {
+                id: 3,
+                patient: 'Michael Brown',
+                date: '2024-01-13',
+                duration: '15:47',
+                status: 'completed',
+                accuracy: 94
+            }
+        ];
+
+        const teamMembers = [
+            { name: 'Dr. Emily Chen', role: 'Owner', email: 'emily@dentalsmiles.com', status: 'active' },
+            { name: 'Dr. Michael Rodriguez', role: 'Dentist', email: 'michael@dentalsmiles.com', status: 'active' },
+            { name: 'Sarah Thompson', role: 'Dental Assistant', email: 'sarah@dentalsmiles.com', status: 'active' }
+        ];
+
+        // DOM Elements
+        const sidebarItems = document.querySelectorAll('.sidebar-item');
+        const mainContent = document.getElementById('main-content');
+        const currentViewTitle = document.getElementById('current-view-title');
+        const recordButton = document.getElementById('record-button');
+        const recentRecordings = document.getElementById('recent-recordings');
+        const recordingsTableBody = document.getElementById('recordings-table-body');
+        const teamMembersDiv = document.getElementById('team-members');
+
+        let currentView = 'dashboard';
+        let isRecording = false;
+
+        // Initialize the application
+        function init() {
+            populateRecentRecordings();
+            populateRecordingsTable();
+            populateTeamMembers();
+            setupEventListeners();
+        }
+
+        // Populate recent recordings
+        function populateRecentRecordings() {
+            recentRecordings.innerHTML = '';
+            recordings.forEach(recording => {
+                const recordingElement = document.createElement('div');
+                recordingElement.className = 'flex items-center justify-between p-4 border rounded-lg';
+                recordingElement.innerHTML = `
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-file-alt text-blue-600"></i>
+                        </div>
+                        <div>
+                            <p class="font-medium text-gray-900">${recording.patient}</p>
+                            <p class="text-sm text-gray-500">${recording.date} • ${recording.duration}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        ${recording.status === 'completed' ? `
+                            <span class="px-2 py-1 bg-green-100 text-green-700 text-xs rounded-full">
+                                ${recording.accuracy}% accurate
+                            </span>
+                            <button class="p-2 text-gray-400 hover:text-gray-600">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="p-2 text-gray-400 hover:text-gray-600">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        ` : `
+                            <span class="px-2 py-1 bg-yellow-100 text-yellow-700 text-xs rounded-full">
+                                Processing...
+                            </span>
+                        `}
+                    </div>
+                `;
+                recentRecordings.appendChild(recordingElement);
+            });
+        }
+
+        // Populate recordings table
+        function populateRecordingsTable() {
+            recordingsTableBody.innerHTML = '';
+            recordings.forEach(recording => {
+                const row = document.createElement('tr');
+                row.className = 'border-b hover:bg-gray-50';
+                row.innerHTML = `
+                    <td class="py-3">${recording.patient}</td>
+                    <td class="py-3">${recording.date}</td>
+                    <td class="py-3">${recording.duration}</td>
+                    <td class="py-3">
+                        ${recording.status === 'completed' ? `
+                            <span class="px-2 py-1 bg-green-100 text-green-700 text-xs rounded-full">
+                                Completed
+                            </span>
+                        ` : `
+                            <span class="px-2 py-1 bg-yellow-100 text-yellow-700 text-xs rounded-full">
+                                Processing
+                            </span>
+                        `}
+                    </td>
+                    <td class="py-3">
+                        <div class="flex space-x-2">
+                            <button class="p-2 text-gray-400 hover:text-gray-600">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="p-2 text-gray-400 hover:text-gray-600">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                recordingsTableBody.appendChild(row);
+            });
+        }
+
+        // Populate team members
+        function populateTeamMembers() {
+            teamMembersDiv.innerHTML = '';
+            teamMembers.forEach(member => {
+                const memberElement = document.createElement('div');
+                memberElement.className = 'flex items-center justify-between p-4 border rounded-lg';
+                memberElement.innerHTML = `
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 bg-gray-300 rounded-full"></div>
+                        <div>
+                            <p class="font-medium text-gray-900">${member.name}</p>
+                            <p class="text-sm text-gray-500">${member.role} • ${member.email}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <span class="px-2 py-1 bg-green-100 text-green-700 text-xs rounded-full">
+                            Active
+                        </span>
+                        <button class="text-blue-600 hover:text-blue-700 font-medium">Edit</button>
+                    </div>
+                `;
+                teamMembersDiv.appendChild(memberElement);
+            });
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Sidebar navigation
+            sidebarItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const view = this.getAttribute('data-view');
+                    switchView(view);
+                });
+            });
+
+            // Record button
+            recordButton.addEventListener('click', toggleRecording);
+        }
+
+        // Switch views
+        function switchView(view) {
+            // Update sidebar active state
+            sidebarItems.forEach(item => {
+                if (item.getAttribute('data-view') === view) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+
+            // Hide all views and show the selected one
+            document.querySelectorAll('[id$="-view"]').forEach(viewElement => {
+                viewElement.classList.add('hidden');
+            });
+            document.getElementById(`${view}-view`).classList.remove('hidden');
+
+            // Update title
+            currentViewTitle.textContent = view.charAt(0).toUpperCase() + view.slice(1);
+            currentView = view;
+        }
+
+        // Toggle recording
+        function toggleRecording() {
+            isRecording = !isRecording;
+            if (isRecording) {
+                recordButton.classList.add('recording');
+                recordButton.innerHTML = '<i class="fas fa-pause"></i><span>Stop Recording</span>';
+            } else {
+                recordButton.classList.remove('recording');
+                recordButton.innerHTML = '<i class="fas fa-play"></i><span>Start Recording</span>';
+            }
+        }
+
+        // Initialize the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
+
